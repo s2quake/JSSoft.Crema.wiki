@@ -78,7 +78,7 @@ json 형태로 객체를 읽고 쓰기 위해 다음과 같은 메소드를 지�
     declare function writeFileText (filename: string, text: string): void;
 
 # 메소드 확장
-크레마 에서는 자바스크립트에서 사용할 메소드를 만들수 있도록 기능을 지원하고 있습니다. 사용자는 [IScriptMethod](../Crema/blob/master/common/Ntreev.Crema.Javascript.Sharing/IScriptMethod.cs)를 구현하는 클래스를 정의하면 됩니다.
+크레마 에서는 자바스크립트에서 사용할 메소드를 만들수 있도록 기능을 지원하고 있습니다. 사용자는 [IScriptMethod](../../Crema/blob/master/common/Ntreev.Crema.Javascript.Sharing/IScriptMethod.cs)를 구현하는 클래스를 정의하면 됩니다.
 
 아래는 log 메소드의 클래스의 예제입니다.
 
