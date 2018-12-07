@@ -52,6 +52,10 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
 
     크레마 저장소 생성후 접속할 수 있는 기본 계정과 암호는 admin / admin 입니다.
 
+준비된 데이터 베이스를 기반으로 저장소를 생성하려면 아래의 예제를 실행하시기 바랍니다.
+
+    mono ./cremaserver/cremaserver.exe init "~/Projects/repo" --force --database-url https://github.com/s2quake/CremaResource.git
+
 저장소의 주 데이터는 저장소 경로 내에 .repository 경로에 있습니다. 해당 경로는 감추어져 있기 때문에 볼 수 없습니다.
 
 만약 Mac OS 의 Finder 에서 확인하시려면 아래 단축키를 이용하시기 바랍니다.

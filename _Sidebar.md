@@ -1,4 +1,5 @@
 * [Quick Start](QuickStart)
+* [Quick Start Linux](QuickStartOnLinux)
 * [Server](CremaServer)
     * [Install Service](Install%20Service)
     * [Repository](Repository)

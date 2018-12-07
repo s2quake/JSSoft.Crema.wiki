@@ -39,11 +39,11 @@ REPL 환경에서의 run 명령어는 기본적으로 자바스크립트 내용�
 # 인자 전달
 run 명령어를 통해서 자바스크립트를 실행할때 인자를 전달할 수 있습니다. 기본 형태는 arg=var 입니다. **arg=var 사이에 공백이 있으면 안됩니다.** 만약 var에 공백이 있는 문자열을 설정하고 싶을때는 "" 묶어서 설정하시면 됩니다. 여러개를 전달할 수 있으며 각 인자 정보 사이에는 공백으로 구분합니다.
 
-    database="default" count=1 userid=admin comment="this is comment"
+    database="master" count=1 userid=admin comment="this is comment"
 
 예제
 
-    cremaconsole.exe run javascript-path database="default" count=1 userid=admin
+    cremaconsole.exe run javascript-path database="master" count=1 userid=admin
 
 사용할 인자를 api list에 추가해서 표시할 수 있습니다.
 
@@ -78,7 +78,7 @@ json 형태로 객체를 읽고 쓰기 위해 다음과 같은 메소드를 지�
     declare function writeFileText (filename: string, text: string): void;
 
 # 메소드 확장
-크레마 에서는 자바스크립트에서 사용할 메소드를 만들수 있도록 기능을 지원하고 있습니다. 사용자는 [IScriptMethod](https://github.com/NtreevSoft/Crema/blob/master/common/Ntreev.Crema.Javascript.Sharing/IScriptMethod.cs)를 구현하는 클래스를 정의하면 됩니다.
+크레마 에서는 자바스크립트에서 사용할 메소드를 만들수 있도록 기능을 지원하고 있습니다. 사용자는 [IScriptMethod](../Crema/blob/master/common/Ntreev.Crema.Javascript.Sharing/IScriptMethod.cs)를 구현하는 클래스를 정의하면 됩니다.
 
 아래는 log 메소드의 클래스의 예제입니다.
 
@@ -97,7 +97,7 @@ json 형태로 객체를 읽고 쓰기 위해 다음과 같은 메소드를 지�
         }
     }
 
-IScriptMethod의 기본형인 [ScriptMethodBase](https://github.com/NtreevSoft/Crema/blob/master/common/Ntreev.Crema.Javascript.Sharing/ScriptMethodBase.cs) 클래스에서 상속받아 메소드의 원형을 정의해주면 됩니다. 메소드의 이름이 설정되지 않을 경우에는 클래스 이름으로 결정되며 뒤에 Method 글자는 제외되며 나머지 글자에 대해서 [camelCase](https://en.wikipedia.org/wiki/Camel_case) 형식이 적용됩니다.
+IScriptMethod의 기본형인 [ScriptMethodBase](../Crema/blob/master/common/Ntreev.Crema.Javascript.Sharing/ScriptMethodBase.cs) 클래스에서 상속받아 메소드의 원형을 정의해주면 됩니다. 메소드의 이름이 설정되지 않을 경우에는 클래스 이름으로 결정되며 뒤에 Method 글자는 제외되며 나머지 글자에 대해서 [camelCase](https://en.wikipedia.org/wiki/Camel_case) 형식이 적용됩니다.
 
     LogMethod => log
     WriteFileMethod => writeFile
