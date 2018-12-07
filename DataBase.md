@@ -1,39 +1,56 @@
 # 데이터 베이스 구성
-데이터 베이스내에 테이블은 xml 형태로 저장됩니다. 테이블의 형태는 xsd 로 저장되며 테이블 데이터에서 사용되는 타입도 xsd 형태로 저장됩니다. 타입은 타입당 한개의 xsd 파일로 저장되며 테이블은 테이블당 테이블의 형태를 나타내는 xsd 파일과 테이블의 내용을 나타내는 xml 파일로 저장됩니다. 크레마에서는 테이블의 형태를 상속받아 사용하는 기능이 있는데 이런 테이블은 xml 파일만 저장됩니다.
+테이블의 내용은 xml 로 저장됩니다. 테이블의 형태는 xsd 로 저장되며 테이블에서 사용되는 타입도 xsd 형태로 저장됩니다. 만약 테이블이 상속된 경우라면 xml 파일만 저장됩니다.
 
-테이블은 테이블의 형태인 xsd 파일과 테이블의 내용인 xml로 이루어져 있으므로 Microsoft Visual Studio와 같은 툴로 xml파일을 열면 Intellisense 기능이 동작하므로 오류를 확인하거나 수동으로 테이블의 내용을 작성할 수 있습니다.
+테이블은 xsd 와 xml 로 이루어져 있으므로 Microsoft Visual Studio와 같은 툴로 xml 파일을 열면 Intellisense 기능이 동작해 오류를 확인하거나 테이블의 내용을 직접 작성할 수 있습니다.
+
+아래의 내용은 데이터베이스의 일반적인 구조입니다.
 
     * database
-        * .acs(보안 설정시)
-        * types
+        - .version
+        - .acs(보안 설정시)
+        - types
             * .acs(보안 설정시)
-            * sub-folder
-                * ...
+            * sub-directory
+                - ...
             * type1.xsd
             * type1.acs(보안 설정시)
-        * tables
+        - tables
             * .acs(보안 설정시)
-            * sub-folder
-                * ...
+            * sub-directory
+                - ...
             * table1.xsd
             * table1.xml
             * table1.acs(보안 설정시)
-            * derivedTable1.xml
+            * derivedTable1.xml(상속된 테이블)
 
+
+[CremaResource](../../CremaResource) 에서 데이터 베이스의 구조를 확인하실 수 있습니다.
             
 ## types
-데이터 베이스내에 타입이 저장되는 곳입니다. types 폴더내에 하위 폴더가 존재할 수 있으며 각 폴더는 types 폴더에 대한 상대 경로가 네임스페이스로 활용됩니다.
+types 경로는 타입이 저장되는 곳입니다. 
 
-기본 네임스페이스는 http://schemas.ntreev.com/crema/types 이며 type1.xsd 의 네임스페이스는 http://schemas.ntreev.com/crema/types/types/type1 이 됩니다.
+각각의 타입에는 네이스페이스가 정의되어 있습니다. 네임스페이스는 타입의 경로를 가지고 만들어지며 기본 네임스페이스는 다음과 같습니다.
 
-만약 types 폴더내에 MyType 폴더가 있고 MyType 폴더에 type1.xsd 이 존재한다면 네임스페이는 http://schemas.ntreev.com/crema/types/types/MyType/type1 이 됩니다.
-
+    http://schemas.ntreev.com/crema/types
+    
+만약 CustomTypes 경로내에 Type1.xsd 가 있다면 네임스페이스는 다음과 같습니다.    
+    
+    http://schemas.ntreev.com/crema/types/CustomTypes/Type1 이 됩니다.
+    
 ## tables
-데이터 베이스내에 테이블 형태와 내용이 저장되는 곳입니다. 기본 구조는 types와 동일하며 테이블은 한개의 xsd파일과 한개의 xml 형태로 저장됩니다. 위에서도 언급했다시피 상속받은 테이블일 경우 xsd가 존재하지 않습니다. xml 파일내에 xsi:schemaLocation 특성으로 xsd 의 위치를 확인할 수 있습니다.
+tables 경로는 테이블이 저장되는 곳입니다. 기본 구조는 types 와 동일하나 테이블은 [xsd](../../CremaResource/blob/master/tables/Templates/ProjectInfo.xsd), [xml](../../CremaResource/blob/master/tables/Templates/ProjectInfo.xml) 2개의 파일로 저장되는 차이점이 있으며 기본 네임스페이스는 다음과 같습니다.
 
-    xsi:schemaLocation="http://schemas.ntreev.com/crema/tables/Table1 Table1.xsd"
+    http://schemas.ntreev.com/crema/tables
 
-테이블의 네임스페이스는 http://schemas.ntreev.com/crema/tables 입니다.
+테이블도 타입과 같이 경로를 가지고 네임스페이스를 정의합니다. xsd, xml 파일 2곳 모두 정의 되며 일반적인 테이블의 2곳 모두 동일한 네임스페이스가 정의됩니다.
+
+다음은 xml 파일에 정의된 네임스페이스입니다.
+
+    xsi:schemaLocation="http://schemas.ntreev.com/crema/tables/Table Table.xsd"
+
+[상속된 테이블](../../CremaResource/blob/master/tables/common/CommonPresentation.xml)의 경우에는 xsd 가 없기 때문에 xml 파일을 통해 xsd 위치를 유추할 수 있습니다.
+
+    xsi:schemaLocation="http://schemas.ntreev.com/crema/tables/DerivedTable BaseTable.xsd"
 
 ## 보안 설정 파일
-데이터 베이스, 폴더, 타입 및 테이블은 각각 보안을 설정할 수 있습니다. 보안이 설정되면 각각 자신이 위치한 곳에 .acs 의 확장자를 가진 파일이 생성됩니다. 타입과 테이블은 자신의 이름과 같은 acs 파일이 생성됩니다. acs 파일의 형태는 json이며 보안 설정이 해제되었을시에는 acs 파일이 삭제됩니다.
+데이터 베이스, 경로, 타입 및 테이블은 각각 보안을 설정할 수 있습니다. 보안이 설정되면 각각 자신이 위치한 곳에 .acs 의 확장자를 가진 파일이 생성됩니다. 타입과 테이블은 자신의 이름과 같은 acs 파일이 생성되고 경로는 .acs 파일이 생성됩니다. 보안 설정이 해제되면 해당 acs 파일은 삭제됩니다.

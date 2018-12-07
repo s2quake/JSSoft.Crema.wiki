@@ -97,7 +97,7 @@ json 형태로 객체를 읽고 쓰기 위해 다음과 같은 메소드를 지�
         }
     }
 
-IScriptMethod의 기본형인 [ScriptMethodBase](../Crema/blob/master/common/Ntreev.Crema.Javascript.Sharing/ScriptMethodBase.cs) 클래스에서 상속받아 메소드의 원형을 정의해주면 됩니다. 메소드의 이름이 설정되지 않을 경우에는 클래스 이름으로 결정되며 뒤에 Method 글자는 제외되며 나머지 글자에 대해서 [camelCase](https://en.wikipedia.org/wiki/Camel_case) 형식이 적용됩니다.
+IScriptMethod의 기본형인 [ScriptMethodBase](../C../rema/blob/master/common/Ntreev.Crema.Javascript.Sharing/ScriptMethodBase.cs) 클래스에서 상속받아 메소드의 원형을 정의해주면 됩니다. 메소드의 이름이 설정되지 않을 경우에는 클래스 이름으로 결정되며 뒤에 Method 글자는 제외되며 나머지 글자에 대해서 [camelCase](https://en.wikipedia.org/wiki/Camel_case) 형식이 적용됩니다.
 
     LogMethod => log
     WriteFileMethod => writeFile
