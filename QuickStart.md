@@ -1,0 +1,97 @@
+# 시작하기 전에
+크레마의 데이터는 git 을 사용해서 저장됩니다. 따라서 윈도우에 git 이 설치되어 있지 않으면 실행이 불가능합니다.
+
+만약 콘솔창에서 git --version 을 입력하여 정상적으로 실행이 된다면 git 을 설치하실 필요는 없습니다.
+
+그렇지 않다면 https://git-scm.com/ 에 가셔서 git 을 설치하시기 바랍니다.
+
+![git-setup](./Images/QuickStart/git-setup.png)
+
+    설치 과정중 반드시 위 그림과 같은 옵션을 선택하셔서 설치 이후에 명령창에서 git 을 실행할 수 있도록 합니다.
+
+# Visual Stduio 2017 설치
+아래 사이트에서 Community 이상의 버전을 설치합니다.
+
+https://visualstudio.microsoft.com/downloads
+
+# Clone
+Clone 전에 예제를 보다 수월히 진행하기 위하여 기준이 되는 경로를 설정하겠습니다.
+
+명령창에서 Projects 경로를 생성하고 이동합니다.
+    
+    mkdir Projects
+    cd Projects
+
+그리고 Github 에서 크레마 소스를 Clone 합니다.
+
+    git clone https://github.com/s2quake/Crema.git --recursive
+
+크레마는 3개의 서브모듈이 존재하기 때문에 clone 명령 구문 끝에 --recursive 스위치를 포함시켜서 clone 시에 서브 모듈까지 같이 clone 하도록 합니다.
+
+# Build
+아래의 명령을 실행하여 clone 된 Crema 경로로 이동합니다.
+
+    cd Crema
+
+그리고 빌드 명령을 실행합니다.
+
+    .\build.bat
+
+빌드가 성공하면 Crema\build 경로에 결과물이 생성됩니다.
+
+다음 예제를 위해서 build 경로로 이동합니다.
+
+    cd build
+
+# 저장소 생성
+크레마 서버를 구동하기 위해서는 저장소가 필요합니다. 
+
+저장소에 대한 자세한 내용은 [Repository](./Repository) 에서 확인이 가능합니다.
+
+build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장소를 생성합니다.
+
+    .\cremaserver\cremaserver.exe init "%USERPROFILE%\Projects\repo" --force
+
+![init-repo](./Images/QuickStartOnLinux/init-repo.png)
+
+    크레마 저장소 생성후 접속할 수 있는 기본 계정과 암호는 admin / admin 입니다.
+
+저장소의 주 데이터는 저장소 경로 내에 .repository 경로에 있습니다. 해당 경로는 감추어져 있기 때문에 볼 수 없습니다.
+
+만약 탐색기에서 내용을 확인하려면 보기 메뉴에서 숨긴 항목을 체크후에 확인하시면 됩니다.
+
+# 서버 실행
+생성된 저장소의 경로를 가지고 서버를 실행합니다.
+
+    .\cremaserver\cremaserver.exe run "%USERPROFILE%/Projects/repo" --prompt -- master
+
+![run-repo](./Images/QuickStart/run-repo.png)
+
+* --prompt 스위치는 서버를 REPL 모드로 실행함을 나타냅니다.
+* -- master 는 -- 뒤에 나열된 데이터 베이스의 목록을 확인하여 서버 실행후 활성화를 시키도록 합니다.
+ 
+# 클라이언트 실행
+새 터미널 창을 띄운후 Crema 가 빌드된 경로로 이동합니다.
+
+    cd Projects\Crema\build
+
+크레마를 실행후 서버에 접속합니다.
+
+    .\cremaconsole\cremaconsole.exe connect localhost -l admin:admin
+
+![rconnect-to-server](./Images/QuickStartOnLinux/connect-to-server.png)
+
+프롬프트에 help 명령을 입력하여 가능한 명령어의 목록을 확인할 수 있습니다.
+    
+# 코드와 바이너리 데이터 생성
+마찬가지로 새 터미널 창을 띄훈후 Crema 가 빌드된 경로로 이동합니다.
+
+    cd Projects\Crema\build
+
+아래의 명령을 실행하여 서버에서 정보를 가져와 코드와 데이터를 생성합니다.
+
+    .\cremadev\cremadev.exe get localhost "%USERPROFILE%\Projects\codes" --database master --lang cs
+
+![gen-code](./Images/QuickStartOnLinux/gen-code.png)
+
+코드는 typescript와 c++ 로도 출력이 가능합니다. --lang cs 대신에 --lang ts 또는 --lang cpp 를 사용하여 해당 언어로 출력할 수 있습니다.    
