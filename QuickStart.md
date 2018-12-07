@@ -52,9 +52,13 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
 
     .\cremaserver\cremaserver.exe init "%USERPROFILE%\Projects\repo" --force
 
-![init-repo](./Images/QuickStartOnLinux/init-repo.png)
+![init-repo](./Images/QuickStart/init-repo.png)
 
     크레마 저장소 생성후 접속할 수 있는 기본 계정과 암호는 admin / admin 입니다.
+
+준비된 데이터 베이스를 기반으로 저장소를 생성하려면 아래의 예제를 실행하시기 바랍니다.
+
+    .\cremaserver\cremaserver.exe init "%USERPROFILE%\Projects\repo" --force --database-url https://github.com/s2quake/CremaResource.git
 
 저장소의 주 데이터는 저장소 경로 내에 .repository 경로에 있습니다. 해당 경로는 감추어져 있기 때문에 볼 수 없습니다.
 
@@ -71,7 +75,8 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
 * -- master 는 -- 뒤에 나열된 데이터 베이스의 목록을 확인하여 서버 실행후 활성화를 시키도록 합니다.
  
 # 클라이언트 실행
-새 터미널 창을 띄운후 Crema 가 빌드된 경로로 이동합니다.
+## 콘솔 모드로 실행하기
+새 명령 창을 띄운후 Crema 가 빌드된 경로로 이동합니다.
 
     cd Projects\Crema\build
 
@@ -79,12 +84,28 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
 
     .\cremaconsole\cremaconsole.exe connect localhost -l admin:admin
 
-![rconnect-to-server](./Images/QuickStartOnLinux/connect-to-server.png)
+![connect-to-server](./Images/QuickStart/connect-to-server.png)
 
 프롬프트에 help 명령을 입력하여 가능한 명령어의 목록을 확인할 수 있습니다.
-    
+
+## 앱으로 실행하기
+새 명령 창을 띄운후 Crema 가 빌드된 경로로 이동합니다.
+
+    cd Projects\Crema\build
+
+크레마를 실행후 서버에 접속합니다.
+
+    .\crema\crema.exe --address crema://admin:admin@localhost/master
+
+![run-crema](./Images/QuickStart/run-crema.png)
+
+![run-crema2](./Images/QuickStart/run-crema2.png)
+
+    위 실행 방법은 편의상 실행시 바로 접속할 수 있도록 한것입니다. 
+    그냥 crema.exe 를 실행하여 접속 정보를 입력하고 접속하는것이 일반적인 방법입니다.
+
 # 코드와 바이너리 데이터 생성
-마찬가지로 새 터미널 창을 띄훈후 Crema 가 빌드된 경로로 이동합니다.
+마찬가지로 새 명령 창을 띄훈후 Crema 가 빌드된 경로로 이동합니다.
 
     cd Projects\Crema\build
 
@@ -92,6 +113,6 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
 
     .\cremadev\cremadev.exe get localhost "%USERPROFILE%\Projects\codes" --database master --lang cs
 
-![gen-code](./Images/QuickStartOnLinux/gen-code.png)
+![gen-code](./Images/QuickStart/gen-code.png)
 
 코드는 typescript와 c++ 로도 출력이 가능합니다. --lang cs 대신에 --lang ts 또는 --lang cpp 를 사용하여 해당 언어로 출력할 수 있습니다.    
