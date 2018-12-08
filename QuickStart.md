@@ -7,7 +7,7 @@
 
 ![git-setup](./Images/QuickStart/git-setup.png)
 
-    설치 과정중 반드시 위 그림과 같은 옵션을 선택하셔서 설치 이후에 명령창에서 git 을 실행할 수 있도록 합니다.
+    설치 과정중 반드시 위 그림과 같은 옵션을 선택해서 명령창에서 git 사용이 가능하도록 합니다.
 
 # Visual Stduio 2017 설치
 아래 사이트에서 Community 이상의 버전을 설치합니다.
