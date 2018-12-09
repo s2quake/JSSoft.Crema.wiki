@@ -8,7 +8,7 @@
 
 일반적으로 databaseID 와 domainID 는 아래와 같이 Guid 형태로 표시됩니다. 
 
-> [domains/8fe111c0-b9a3-4da1-86af-2ae07cea6a53/54ebcebc-638b-4bdb-8fd0-c7cecf341ced](../../../CremaRepository/domains/8fe111c0-b9a3-4da1-86af-2ae07cea6a53/54ebcebc-638b-4bdb-8fd0-c7cecf341ced)
+> [domains/8fe111c0-b9a3-4da1-86af-2ae07cea6a53/54ebcebc-638b-4bdb-8fd0-c7cecf341ced](../../CremaRepository/tree/master/domains/8fe111c0-b9a3-4da1-86af-2ae07cea6a53/54ebcebc-638b-4bdb-8fd0-c7cecf341ced)
 
 # Domain 구조
     /
@@ -21,8 +21,8 @@
     ├─ 2.xml
     ├─ ...
 
-## [source](../../../CremaRepository/domains/8fe111c0-b9a3-4da1-86af-2ae07cea6a53/54ebcebc-638b-4bdb-8fd0-c7cecf341ced/source)
+## [source](../../CremaRepository/tree/master/domains/8fe111c0-b9a3-4da1-86af-2ae07cea6a53/54ebcebc-638b-4bdb-8fd0-c7cecf341ced/source)
 
 소스는 작업이 시작되면서 사용되는 최초 데이터를 나타냅니다. 소스는 경로일 수도 있으며 단일 파일일 수도 있습니다. 이는 작업 영역의 형태에 따라 다르게 표현됩니다.
 
-## [header](../../../CremaRepository/domains/8fe111c0-b9a3-4da1-86af-2ae07cea6a53/54ebcebc-638b-4bdb-8fd0-c7cecf341ced/header.xml)
+## [header](../../CremaRepository/tree/master/domains/8fe111c0-b9a3-4da1-86af-2ae07cea6a53/54ebcebc-638b-4bdb-8fd0-c7cecf341ced/header.xml)
