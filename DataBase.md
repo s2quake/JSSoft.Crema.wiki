@@ -5,23 +5,23 @@
 
 아래의 내용은 데이터베이스의 일반적인 구조입니다.
 
-    * database
-        - .version
-        - .acs(보안 설정시)
-        - types
-            * .acs(보안 설정시)
-            * sub-directory
-                - ...
-            * type1.xsd
-            * type1.acs(보안 설정시)
-        - tables
-            * .acs(보안 설정시)
-            * sub-directory
-                - ...
-            * table1.xsd
-            * table1.xml
-            * table1.acs(보안 설정시)
-            * derivedTable1.xml(상속된 테이블)
+    /
+    ├─ .version
+    ├─ .acs(보안 설정시)
+    ├─ types
+    │   ├─ .acs(보안 설정시)
+    │   ├─ sub-directory
+    │   │   └─ ...
+    │   ├─ type1.xsd
+    │   └─ type1.acs(보안 설정시)
+    └─ tables
+        ├─ .acs(보안 설정시)
+        ├─ sub-directory
+        │   └─ ...
+        ├─ table1.xsd
+        ├─ table1.xml
+        ├─ table1.acs(보안 설정시)
+        └─ derivedTable1.xml(상속된 테이블)
 
 
 [CremaResource](../../CremaResource) 에서 데이터 베이스의 구조를 확인하실 수 있습니다.
