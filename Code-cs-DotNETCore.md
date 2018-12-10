@@ -40,17 +40,17 @@ Visual Studio Code 를 직접 실행해서 폴더열기로 직접 여시거나 �
 
 Microsoft 에서 제공하는 c# 확장 기능을 설치합니다.
 
-    1. Control + Shift + X
+    1. 상단의 메뉴에서 View(보기) -> Extensions(확장) 을 선택
     2. 검색창에서 c# 을 검색
     3. Microsoft 에서 제공하는 c# 확장 기능을 설치
-    4. Reload to Activate 를 클릭
+    4. Reload(다시 로드) 를 클릭
 
 
 다음 단계를 실행해서 빌드 구성(tasks.json)을 생성합니다.
 
-    1. Control + Shift + B
-    2. No build task to run found. Configure Build Task... 클릭
-    3. Create tasks.json file from template 클릭
+    1. 상단의 메뉴에서 Terminal(터미널) -> Run Build Task...(빌드 작업 실행) 을 선택
+    2. No build task to run found. Configure Build Task... (실행할 빌드 작업을 찾을 수 없습니다. 빌드 작업 구성...)클릭
+    3. Create tasks.json file from template (템플릿에서 tasks.json 파일 만들기) 클릭
     4. .NET Core 클릭
 
 
@@ -95,9 +95,9 @@ namespace cs
 
 ```
 
-F5 키를 눌러 실행 구성(launch.json)을 생성합니다.
+다음 단계를 실행해서 실행 구성(launch.json)을 생성합니다.
 
-    1. F5 키 누름
+    1. 상단의 메뉴에서 Debug(디버그) -> Start Debugging(디버깅 시작) 을 선택
     2. .NET Core 선택
 
 생성된 launch.json 파일의 내용은 다음과 같습니다.
@@ -128,11 +128,9 @@ F5 키를 눌러 실행 구성(launch.json)을 생성합니다.
 }
 ```
 
-
-
 ![vscode](./Images/Code/vscode.png)
 
 
 # 실행
 
-F5 키를 눌러 실행 여부를 확인합니다.
+상단의 메뉴에서 Debug(디버그) -> Start Debugging(디버깅 시작) 을 선택해 데이터를 읽어들입니다.

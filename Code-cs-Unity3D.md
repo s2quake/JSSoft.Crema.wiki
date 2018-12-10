@@ -22,7 +22,7 @@
 
 # 코드와 데이터 생성    
 
-아래의 명령을 실행하여 유니티 프로젝트 경로내에 코드를 생성합니다.
+아래의 명령을 실행하여 유니티 프로젝트 경로내에 코드를 생성합니다. (서버가 실행중인지 확인)
 
     .\cremadev\cremadev.exe get localhost "%USERPROFILE%\Projects\New Unity Project\Assets\Codes" --database master --lang cs
 
@@ -33,6 +33,9 @@
     2. 좌측 Hierarychy 패널에서 GameObject 오브젝트를 선택
     3. 우측 Inspector 패널에서 Add Component 버튼을 클릭후 New script 항목을 선택해 새로운 스크립트를 생성
     4. 하단의 Project 패널에서 Assets 내에 생성된 NewBehaviourScript.cs 파일을 더블클릭하여 편집기를 실행   
+
+![unity](./Images/Code/unity3d.png)
+
 
 # 스크립트 편집
 

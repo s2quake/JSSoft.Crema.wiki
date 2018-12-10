@@ -8,9 +8,6 @@
     * [User](User)
 * [Client](Client)
 * Codes and Data
-    * [Visual Studio Studio c++](Code-cpp-VisualStudioStudio)
-    * [Visual Studio Studio c#](Code-cs-VisualStudioStudio)
-    * [.NET Core](Code-cs-VisualStudioCode)
+    * [.NET Core](Code-cs-DotNETCore)
     * [Unity3D](Code-cs-Unity3D)
-    * [node.js](Code-ts-nodejs)
 * [JavaScript](JavaScript)
