@@ -13,13 +13,9 @@
     
 # 코드와 데이터 생성
 
-새 명령 창을 띄훈후 Crema 가 빌드된 경로로 이동합니다.
-
-    cd "%USERPROFILE%\Projects\Crema\build"
-
 아래의 명령을 실행하여 코드와 데이터를 생성합니다. (서버가 실행되어 있는지 확인)
 
-    .\cremadev\cremadev.exe get localhost "%USERPROFILE%\Projects\codes\cs" --database master --lang cs
+    "%USERPROFILE%\Projects\Crema\build\cremadev\cremadev.exe" get localhost "%USERPROFILE%\Projects\codes\cs" --database master --lang cs
 
 
 # 프로젝트 생성
@@ -32,7 +28,7 @@
 
 Visual Studio Code 를 직접 실행해서 폴더열기로 직접 여시거나 또는 아래의 명령을 실행합니다.
 
-    code .
+    code "%USERPROFILE%\Projects\codes\cs"
 
 Microsoft 에서 제공하는 c# 확장 기능을 설치합니다.
 
