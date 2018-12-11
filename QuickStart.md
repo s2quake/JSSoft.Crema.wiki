@@ -17,31 +17,24 @@ https://visualstudio.microsoft.com/downloads
 # Clone
 Clone 전에 예제를 보다 수월히 진행하기 위하여 기준이 되는 경로를 설정하겠습니다.
 
-명령창에서 Projects 경로를 생성하고 이동합니다.
+명령창에서 Projects 경로를 생성하고 이동합니다. **%USERPROFILE%** 는 사용자의 경로를 나타냅니다.
     
-    mkdir Projects
-    cd Projects
+    mkdir "%USERPROFILE%\Projects"
+    cd "%USERPROFILE%\Projects"
 
 그리고 Github 에서 크레마 소스를 Clone 합니다.
 
-    git clone https://github.com/s2quake/Crema.git --recursive
+    git clone https://github.com/s2quake/Crema.git "%USERPROFILE%\Projects\Crema" --recursive
 
 크레마는 3개의 서브모듈이 존재하기 때문에 clone 명령 구문 끝에 --recursive 스위치를 포함시켜서 clone 시에 서브 모듈까지 같이 clone 하도록 합니다.
 
 # Build
-아래의 명령을 실행하여 clone 된 Crema 경로로 이동합니다.
+아래의 명령을 실행하여 빌드 명령을 실행합니다.
 
-    cd Crema
+    "%USERPROFILE%\Projects\Crema\build.bat"
 
-그리고 빌드 명령을 실행합니다.
+빌드가 성공하면 "%USERPROFILE%\Projects\Crema\build" 경로에 결과물이 생성됩니다.
 
-    .\build.bat
-
-빌드가 성공하면 Crema\build 경로에 결과물이 생성됩니다.
-
-다음 예제를 위해서 build 경로로 이동합니다.
-
-    cd build
 
 # 저장소 생성
 크레마 서버를 구동하기 위해서는 저장소가 필요합니다. 
@@ -52,7 +45,7 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
 
 원할한 예제를 실행하기 위해서 준비된 데이터를 사용해 저장소를 생성하도록 합니다.
 
-    .\cremaserver\cremaserver.exe init "%USERPROFILE%\Projects\repo" --force --database-url https://github.com/s2quake/CremaResource.git
+    "%USERPROFILE%\Projects\Crema\build\cremaserver\cremaserver.exe" init "%USERPROFILE%\Projects\repo" --force --database-url https://github.com/s2quake/CremaResource.git
 
 ![init-repo](./Images/QuickStart/init-repo.png)
 
@@ -67,7 +60,7 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
 # 서버 실행
 생성된 저장소의 경로를 가지고 서버를 실행합니다.
 
-    .\cremaserver\cremaserver.exe run "%USERPROFILE%/Projects/repo" --prompt -- master
+    "%USERPROFILE%\Projects\Crema\build\cremaserver\cremaserver.exe" run "%USERPROFILE%/Projects/repo" --prompt -- master
 
 ![run-repo](./Images/QuickStart/run-repo.png)
 
@@ -76,26 +69,18 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
  
 # 클라이언트 실행
 ## 콘솔 모드로 실행하기
-새 명령 창을 띄운후 Crema 가 빌드된 경로로 이동합니다.
-
-    cd Projects\Crema\build
-
 크레마를 실행후 서버에 접속합니다.
 
-    .\cremaconsole\cremaconsole.exe connect localhost -l admin:admin
+    "%USERPROFILE%\Projects\Crema\build\cremaconsole\cremaconsole.exe" connect localhost -l admin:admin
 
 ![connect-to-server](./Images/QuickStart/connect-to-server.png)
 
 프롬프트에 help 명령을 입력하여 가능한 명령어의 목록을 확인할 수 있습니다.
 
 ## 앱으로 실행하기
-새 명령 창을 띄운후 Crema 가 빌드된 경로로 이동합니다.
-
-    cd Projects\Crema\build
-
 크레마 실행후 서버에 접속합니다.
 
-    .\crema\crema.exe --address crema://admin:admin@localhost/master
+    "%USERPROFILE%\Projects\Crema\build\crema\crema.exe" --address crema://admin:admin@localhost/master
 
 ![run-crema](./Images/QuickStart/run-crema.png)
 
@@ -105,13 +90,9 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
     그냥 crema.exe 를 실행하여 접속 정보를 입력하고 접속하는것이 일반적인 방법입니다.
 
 # 코드와 바이너리 데이터 생성
-마찬가지로 새 명령 창을 띄훈후 Crema 가 빌드된 경로로 이동합니다.
-
-    cd Projects\Crema\build
-
 아래의 명령을 실행하여 코드와 데이터를 생성합니다.
 
-    .\cremadev\cremadev.exe get localhost "%USERPROFILE%\Projects\codes" --database master --lang cs
+    "%USERPROFILE%\Projects\Crema\build\cremadev\cremadev.exe" get localhost "%USERPROFILE%\Projects\codes" --database master --lang cs
 
 ![gen-code](./Images/QuickStart/gen-code.png)
 

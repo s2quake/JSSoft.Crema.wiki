@@ -1,6 +1,6 @@
 # 개요
 
-코드와 데이터를 C# 으로 출력해 사용하는 방법입니다.
+코드와 데이터를 C# 으로 출력해 .NET Core에서 사용하는 방법입니다.
 
 아래의 예제는 build 된 파일이 %USERPROFILE%\Projects\Crema\build 경로에 있다는 가정하에 진행됩니다.
 
@@ -17,20 +17,16 @@
 
     cd "%USERPROFILE%\Projects\Crema\build"
 
-아래의 명령을 실행하여 코드와 데이터를 생성합니다.
+아래의 명령을 실행하여 코드와 데이터를 생성합니다. (서버가 실행되어 있는지 확인)
 
     .\cremadev\cremadev.exe get localhost "%USERPROFILE%\Projects\codes\cs" --database master --lang cs
 
 
 # 프로젝트 생성
 
-아래의 명령을 실행하여 코드가 생성된 경로로 이동합니다. (서버가 실행되어 있는지 확인)
-    
-    cd "%USERPROFILE%\Projects\codes\cs"
-
 아래의 명령을 실행하여 프로젝트를 생성합니다.
 
-    dotnet new console
+    dotnet new console -o "%USERPROFILE%\Projects\codes\cs"
 
 # 빌드 및 실행 환경 구성
 

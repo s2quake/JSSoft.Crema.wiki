@@ -1,5 +1,5 @@
 # 개요
-코드와 데이터를 C# 으로 출력해 사용하는 방법입니다.
+코드와 데이터를 C# 으로 출력해 Unity3D에서 사용하는 방법입니다.
 
 아래의 예제는 build 된 파일이 %USERPROFILE%\Projects\Crema\build 경로에 있다는 가정하에 진행됩니다.
 
@@ -11,10 +11,6 @@
 
 # Unity3D 프로젝트 생성
 
-원할한 예제 실행을 위해서 새 명령 창을 띄훈후 Crema 가 빌드된 경로로 이동합니다.
-
-    cd "%USERPROFILE%\Projects\Crema\build"
-
 아래의 명령을 실행하여 새로운 Unity3D 프로젝트를 생성합니다.
 
     "C:\Program Files\Unity\Editor\Unity.exe" -createProject "%USERPROFILE%\Projects\New Unity Project"
@@ -24,7 +20,7 @@
 
 아래의 명령을 실행하여 유니티 프로젝트 경로내에 코드를 생성합니다. (서버가 실행중인지 확인)
 
-    .\cremadev\cremadev.exe get localhost "%USERPROFILE%\Projects\New Unity Project\Assets\Codes" --database master --lang cs
+    "%USERPROFILE%\Projects\Crema\build\cremadev\cremadev.exe" get localhost "%USERPROFILE%\Projects\New Unity Project\Assets\Codes" --database master --lang cs
 
 
 # 스크립트 설정
@@ -67,7 +63,7 @@ public class NewBehaviourScript : MonoBehaviour
 
 # 실행
 
-    1. 상단에 Edit 메뉴에서 Play 메뉴를 클릭하여 실행
+    1. 상단에 메뉴에서 Edit -> Play 를 선택하여 실행
     2. 하단의 Console 패널에서 데이터를 읽어들임을 확인하는 로그 메세지 확인
 
 ![unity3d-console](./Images/Code/unity3d-console.png)
