@@ -1,6 +1,7 @@
 # 시작하기 전에
 크레마에서 제공하는 App은 WPF로 제작되었습니다. 따라서 리눅스 환경에서는 콘솔 형태의 프로그램만 실행이 가능합니다.
 
+
 # MonoDevelop 설치
 Mac OS 에서는 Visaul Studio On Mac 을 설치하시면 됩니다.
 
@@ -10,34 +11,28 @@ Linux 에서는 MonoDevelop 이 필요합니다.
     
 https://www.monodevelop.com
 
+
 # Clone
 Clone 전에 예제를 보다 수월히 진행하기 위하여 기준이 되는 경로를 설정하겠습니다.
 
-터미널을 실행한 후에 Projects 경로를 생성하고 이동합니다.
+터미널을 실행한 후에 Projects 경로를 생성합니다.
     
-    mkdir -p Projects
-    cd Projects
+    mkdir -p ~/Projects
 
 그리고 Github 에서 크레마 소스를 Clone 합니다.
 
-    git clone https://github.com/s2quake/Crema.git --recursive
+    git clone https://github.com/s2quake/Crema.git ~/Projects/Crema --recursive
 
 크레마는 3개의 서브모듈이 존재하기 때문에 clone 명령 구문 끝에 --recursive 스위치를 포함시켜서 clone 시에 서브 모듈까지 같이 clone 하도록 합니다.
 
+
 # Build
-아래의 명령을 실행하여 clone 된 Crema 경로로 이동합니다.
+아래의 명령을 실행하여 프로젝트를 빌드합니다.
 
-    cd Crema
+    ~/Projects/Crema/build.sh
 
-그리고 빌드 명령을 실행합니다.
+빌드가 성공하면 ~/Projects/Crema/build 경로에 결과물이 생성됩니다.
 
-    ./build.sh
-
-빌드가 성공하면 Crema/build 경로에 결과물이 생성됩니다.
-
-다음 예제를 위해서 build 경로로 이동합니다.
-
-    cd build
 
 # 저장소 생성
 크레마 서버를 구동하기 위해서는 저장소가 필요합니다. 
@@ -48,7 +43,7 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
 
 원할한 예제를 실행하기 위해서 준비된 데이터를 사용해 저장소를 생성하도록 합니다.
 
-    mono ./cremaserver/cremaserver.exe init "~/Projects/repo" --force --database-url https://github.com/s2quake/CremaResource.git
+    mono ~/Projects/Crema/build/cremaserver/cremaserver.exe init ~/Projects/repo --force --database-url https://github.com/s2quake/CremaResource.git
 
 ![init-repo](./Images/QuickStartOnLinux/init-repo.png)
 
@@ -66,7 +61,7 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
 # 서버 실행
 생성된 저장소의 경로를 가지고 서버를 실행합니다.
 
-    mono ./cremaserver/cremaserver.exe run ~/Projects/repo --prompt -- master
+    mono ~/Projects/Crema/build/cremaserver/cremaserver.exe run ~/Projects/repo --prompt -- master
 
 ![run-repo](./Images/QuickStartOnLinux/run-repo.png)
 
@@ -74,26 +69,18 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
 * -- master 는 -- 뒤에 나열된 데이터 베이스의 목록을 확인하여 서버 실행후 활성화를 시키도록 합니다.
  
 # 클라이언트 실행
-새 터미널 창을 띄운후 Crema 가 빌드된 경로로 이동합니다.
+새 터미널 창을 아래 명령을 실행해 서버에 접속합니다.
 
-    cd ~/Projects/Crema/build
-
-크레마를 실행후 서버에 접속합니다.
-
-    mono ./cremaconsole/cremaconsole.exe connect localhost -l admin:admin
+    mono ~/Projects/Crema/build/cremaconsole/cremaconsole.exe connect localhost -l admin:admin
 
 ![rconnect-to-server](./Images/QuickStartOnLinux/connect-to-server.png)
 
 프롬프트에 help 명령을 입력하여 가능한 명령어의 목록을 확인할 수 있습니다.
     
 # 코드와 바이너리 데이터 생성
-마찬가지로 새 터미널 창을 띄훈후 Crema 가 빌드된 경로로 이동합니다.
+마찬가지로 새 터미널 창을 띄훈후 아래의 명령을 실행하여 코드와 데이터를 생성합니다.
 
-    cd ~/Projects/Crema/build
-
-아래의 명령을 실행하여 코드와 데이터를 생성합니다.
-
-    mono ./cremadev/cremadev.exe get localhost "~/Projects/codes" --database master --lang cs
+    mono ~/Projects/Crema/build/cremadev/cremadev.exe get localhost ~/Projects/codes --database master --lang cs
 
 ![gen-code](./Images/QuickStartOnLinux/gen-code.png)
 
