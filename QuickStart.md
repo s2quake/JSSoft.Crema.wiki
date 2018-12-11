@@ -17,10 +17,9 @@ https://visualstudio.microsoft.com/downloads
 # Clone
 Clone 전에 예제를 보다 수월히 진행하기 위하여 기준이 되는 경로를 설정하겠습니다.
 
-명령창에서 "%USERPROFILE%\Projects" 경로를 생성하고 이동합니다. **%USERPROFILE%** 는 사용자의 경로를 나타냅니다.
+명령창에서 "%USERPROFILE%\Projects" 경로를 생성합니다. **%USERPROFILE%** 는 사용자의 경로를 나타냅니다.
     
     mkdir "%USERPROFILE%\Projects"
-    cd "%USERPROFILE%\Projects"
 
 그리고 Github 에서 크레마 소스를 Clone 합니다.
 

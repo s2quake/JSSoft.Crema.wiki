@@ -35,7 +35,7 @@
 
 # 스크립트 편집
 
-NewBehaviourScript.cs 파일의 내용을 아래와 같이 기재합니다.
+NewBehaviourScript.cs 파일의 내용을 아래와 같이 작성합니다.
 
 ```csharp
 using Ntreev.Crema.Code;

@@ -10,6 +10,12 @@
 * [Visual Studio Code](https://code.visualstudio.com/)
 * [.NET Core 2.2 SDK](https://dotnet.microsoft.com/download/)
 
+
+# Visual Studio Code 와 .NET Core 설치
+
+    https://code.visualstudio.com/ 에서 Visual Studio Code 를 설치합니다.
+    https://dotnet.microsoft.com/download/ 에서 .NET Core 2.2 SDK 를 설치합니다.
+
     
 # 코드와 데이터 생성
 
@@ -23,6 +29,7 @@
 아래의 명령을 실행하여 프로젝트를 생성합니다.
 
     dotnet new console -o "%USERPROFILE%\Projects\codes\cs"
+
 
 # 빌드 및 실행 환경 구성
 
@@ -66,7 +73,7 @@ Microsoft 에서 제공하는 c# 확장 기능을 설치합니다.
 }
 ```
 
-좌측 탐색기에서 Program.cs 파일 선택후 열어서 아래와 같이 기재합니다.
+좌측 탐색기에서 Program.cs 파일 선택후 열어서 아래와 같이 작성합니다.
 
 ```csharp
 using System;
