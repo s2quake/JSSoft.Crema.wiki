@@ -47,7 +47,7 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
 
     "%USERPROFILE%\Projects\Crema\build\cremaserver\cremaserver.exe" init "%USERPROFILE%\Projects\repo" --force --database-url https://github.com/s2quake/CremaResource.git
 
-![init-repo](./Images/QuickStart/init-repo.png)
+<center><img src="./Images/QuickStart/init-repo.png"></center>
 
 빈 저장소를 생성하기 원할 경우에는 맨 뒤에 ~~--database-url https://<span></span>github.<span></span>com/<span></span>s2quake/CremaResource.git~~ 부분을 제거하시면 됩니다.
 
@@ -62,7 +62,7 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
 
     "%USERPROFILE%\Projects\Crema\build\cremaserver\cremaserver.exe" run "%USERPROFILE%/Projects/repo" --prompt -- master
 
-![run-repo](./Images/QuickStart/run-repo.png)
+<center><img src="./Images/QuickStart/run-repo.png"></center>
 
 * --prompt 스위치는 서버를 REPL 모드로 실행함을 나타냅니다.
 * -- master 는 -- 뒤에 나열된 데이터 베이스의 목록을 확인하여 서버 실행후 활성화를 시키도록 합니다.
@@ -73,7 +73,7 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
 
     "%USERPROFILE%\Projects\Crema\build\cremaconsole\cremaconsole.exe" connect localhost -l admin:admin
 
-![connect-to-server](./Images/QuickStart/connect-to-server.png)
+<center><img src="./Images/QuickStart/connect-to-server.png"></center>
 
 프롬프트에 help 명령을 입력하여 가능한 명령어의 목록을 확인할 수 있습니다.
 
@@ -82,9 +82,9 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
 
     "%USERPROFILE%\Projects\Crema\build\crema\crema.exe" --address crema://admin:admin@localhost/master
 
-![run-crema](./Images/QuickStart/run-crema.png)
+<center><img src="./Images/QuickStart/run-crema.png"></center>
 
-![run-crema2](./Images/QuickStart/run-crema2.png)
+<center><img src="./Images/QuickStart/run-crema2.png"></center>
 
     위 실행 방법은 편의상 실행시 바로 접속할 수 있도록 한것입니다. 
     그냥 crema.exe 를 실행하여 접속 정보를 입력하고 접속하는것이 일반적인 방법입니다.
@@ -94,6 +94,6 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
 
     "%USERPROFILE%\Projects\Crema\build\cremadev\cremadev.exe" get localhost "%USERPROFILE%\Projects\codes" --database master --lang cs
 
-![gen-code](./Images/QuickStart/gen-code.png)
+<center><img src="./Images/QuickStart/gen-code.png"></center>
 
 코드는 typescript와 c++ 로도 출력이 가능합니다. --lang cs 대신에 --lang ts 또는 --lang cpp 를 사용하여 해당 언어로 출력할 수 있습니다.    
