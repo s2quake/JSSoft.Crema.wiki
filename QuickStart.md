@@ -14,6 +14,8 @@
 
 https://visualstudio.microsoft.com/downloads
 
+구성요소중 **.NET 데스크톱 개발** 이 설치되어야 합니다.
+
 # Clone
 Clone 전에 예제를 보다 수월히 진행하기 위하여 기준이 되는 경로를 설정하겠습니다.
 
