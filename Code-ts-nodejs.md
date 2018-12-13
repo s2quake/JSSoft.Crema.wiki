@@ -4,18 +4,15 @@
 
 아래의 예제는 build 된 파일이 %USERPROFILE%\Projects\Crema\build 경로에 있다는 가정하에 진행됩니다.
 
-
 # 실행 환경
 
 * [Visual Studio Code](https://code.visualstudio.com/)
 * [node.js](https://nodejs.org/)
 
-
 # Visual Studio Code 와 Node.js 설치
 
     https://code.visualstudio.com/ 에서 Visual Studio Code 를 설치합니다.
     https://nodejs.org/ 에서 node.js 를 설치합니다.
-
 
 # TypeScript Compiler 설치
 
@@ -27,20 +24,17 @@
 
     tsc --version
 
-    
 # 코드와 데이터 생성
 
 새 명령 창을 띄훈후 아래의 명령을 실행하여 코드와 데이터를 생성합니다. (서버가 실행되어 있는지 확인)
 
     "%USERPROFILE%\Projects\Crema\build\cremadev\cremadev.exe" get localhost "%USERPROFILE%\Projects\codes\ts" --database master --lang ts
 
-
 # Visual Studio Code 실행
 
 Visual Studio Code 를 직접 실행해서 폴더열기로 직접 여시거나 또는 아래의 명령을 실행합니다.
 
     code "%USERPROFILE%\Projects\codes\ts"
-
 
 # 타입스크립트 컴파일 설정
 
@@ -66,10 +60,9 @@ Visual Studio Code 가 실행되고 나서 좌측 탐색기를 클릭후 "새 �
 
     npm install --prefix "%USERPROFILE%\Projects\codes\ts" --save @types/node
 
-
 # 코드 추가
 
-ts 폴더내에 app.ts 파일을 생성한후 내용을 다음과 같이 작성합니다.    
+ts 폴더내에 app.ts 파일을 생성한후 내용을 다음과 같이 작성합니다.
 
 ```typescript
 import {CremaDataSet} from "./crema-code-tables";
@@ -79,7 +72,6 @@ console.log(dataSet.name);
 console.log(dataSet.revision);
 
 ```
-
 
 # 빌드 작업 구성
 
@@ -128,4 +120,3 @@ ts/.vscode 폴더내에 launch.json 파일을 생성한후 내용을 다음과 �
 
     1. 상단의 메뉴에서 Terminal(터미널) -> Run Build Task(빌드 작업 실행)
     2. 상단의 메뉴에서 Debug(디버그) -> Start Debugging(디버깅 시작)
-
