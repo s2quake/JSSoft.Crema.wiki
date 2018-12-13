@@ -12,13 +12,27 @@
 
 아래의 명령을 실행하여 새로운 Unity3D 프로젝트를 생성합니다.
 
+## Windows
+
     "C:\Program Files\Unity\Editor\Unity.exe" -createProject "%USERPROFILE%\Projects\New Unity Project"
+
+## Mac OS
+
+    /Applications/Unity/Unity.app/Contents/MacOS/Unity -createProject ~/Projects/New\ Unity\ Project
 
 # 코드와 데이터 생성
 
 아래의 명령을 실행하여 유니티 프로젝트 경로내에 코드를 생성합니다. (서버가 실행중인지 확인)
 
-    "%USERPROFILE%\Projects\Crema\build\cremadev\cremadev.exe" get localhost "%USERPROFILE%\Projects\New Unity Project\Assets\Codes" --database master --lang cs
+# Windows
+
+    cd "%USERPROFILE%\Projects\Crema\build\cremadev"
+    .\cremadev.exe get localhost "%USERPROFILE%\Projects\New Unity Project\Assets\Codes" --database master --lang cs
+
+## Mac OS
+
+    cd ~/Projects/Crema/build/cremadev
+    .\cremadev.exe get localhost ~/Projects/New\ Unity\ Project/Assets/Codes --database master --lang cs
 
 # 스크립트 설정
 

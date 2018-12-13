@@ -1,5 +1,5 @@
-* [Quick Start](QuickStart)
-* [Quick Start Linux](QuickStartOnLinux)
+* [Quick Start Windows](QuickStart-Windows)
+* [Quick Start Linux](QuickStart-Linux)
 * [Server](Server)
     * [Install Service](Install%20Service)
     * [Repository](Repository)

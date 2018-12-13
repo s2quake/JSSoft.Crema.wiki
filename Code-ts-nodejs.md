@@ -28,13 +28,29 @@
 
 새 명령 창을 띄훈후 아래의 명령을 실행하여 코드와 데이터를 생성합니다. (서버가 실행되어 있는지 확인)
 
-    "%USERPROFILE%\Projects\Crema\build\cremadev\cremadev.exe" get localhost "%USERPROFILE%\Projects\codes\ts" --database master --lang ts
+## Windows
+
+    cd "%USERPROFILE%\Projects\Crema\build\cremadev"
+    .\cremadev.exe get localhost "%USERPROFILE%\Projects\codes\ts" --database master --lang ts
+
+## Linux
+
+    cd ~/Projects/Crema/build/cremadev
+    mono ./cremadev.exe get localhost ~/Projects/codes/ts --database master --lang ts
 
 # Visual Studio Code 실행
 
 Visual Studio Code 를 직접 실행해서 폴더열기로 직접 여시거나 또는 아래의 명령을 실행합니다.
 
-    code "%USERPROFILE%\Projects\codes\ts"
+## Windows
+
+    cd "%USERPROFILE%\Projects\codes\ts"
+    code .
+
+## Linux
+
+    cd ~/Projects/codes/ts
+    code .
 
 # 타입스크립트 컴파일 설정
 
@@ -58,7 +74,15 @@ Visual Studio Code 가 실행되고 나서 좌측 탐색기를 클릭후 "새 �
 
  명령 창에서 아래의 명령을 실행해 타입 정의 파일을 설치합니다.
 
-    npm install --prefix "%USERPROFILE%\Projects\codes\ts" --save @types/node
+## Windows
+
+    cd "%USERPROFILE%\Projects\codes\ts"
+    npm install --save @types/node
+
+## Linux
+
+    cd ~/Projects/codes/ts
+    npm install --save @types/node
 
 # 코드 추가
 

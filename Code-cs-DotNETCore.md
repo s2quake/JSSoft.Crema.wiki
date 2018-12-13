@@ -18,19 +18,43 @@
 
 아래의 명령을 실행하여 코드와 데이터를 생성합니다. (서버가 실행되어 있는지 확인)
 
-    "%USERPROFILE%\Projects\Crema\build\cremadev\cremadev.exe" get localhost "%USERPROFILE%\Projects\codes\cs" --database master --lang cs
+## Windows
+
+    cd "%USERPROFILE%\Projects\Crema\build\cremadev"
+    .\cremadev.exe get localhost "%USERPROFILE%\Projects\codes\cs" --database master --lang cs
+
+## Linux
+
+    cd ~/Projects/Crema/build/cremadev"
+    mono ./cremadev.exe get localhost ~/Projects/codes/cs" --database master --lang cs
 
 # 프로젝트 생성
 
 아래의 명령을 실행하여 프로젝트를 생성합니다.
 
-    dotnet new console -o "%USERPROFILE%\Projects\codes\cs"
+## Windows
+
+    cd "%USERPROFILE%\Projects\codes\cs"
+    dotnet new console
+
+## Linux
+
+    cd ~/Projects/codes/cs"
+    dotnet new console
 
 # 빌드 및 실행 환경 구성
 
 Visual Studio Code 를 직접 실행해서 폴더열기로 직접 여시거나 또는 아래의 명령을 실행합니다.
 
-    code "%USERPROFILE%\Projects\codes\cs"
+## Windows
+
+    cd "%USERPROFILE%\Projects\codes\cs"
+    code .
+
+## Linux
+
+    cd ~/Projects/codes/cs"
+    code .
 
 Microsoft 에서 제공하는 c# 확장 기능을 설치합니다.
 

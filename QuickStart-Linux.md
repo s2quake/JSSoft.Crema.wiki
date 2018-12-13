@@ -49,9 +49,9 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
 원할한 예제를 실행하기 위해서 준비된 데이터를 사용해 저장소를 생성하도록 합니다.
 
     cd ~/Projects/Crema/build/cremaserver
-    mono ./cremaserver.exe init ~/Projects/repo --force --database-url https://github.com/s2quake/CremaResource.git
+    mono ./cremaserver.exe init ~/Projects/repo --database-url https://github.com/s2quake/CremaResource.git
 
-![init-repo](./Images/QuickStartOnLinux/init-repo.png)
+![init-repo](./Images/QuickStart-Linux/init-repo.png)
 
 빈 저장소를 생성하기 원할 경우에는 맨 뒤에 구문을 제거하시면 됩니다.
 
@@ -72,7 +72,7 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
     cd ~/Projects/Crema/build/cremaserver
     mono ./cremaserver.exe run ~/Projects/repo --prompt -- master
 
-![run-server](./Images/QuickStartOnLinux/run-server.png)
+![run-server](./Images/QuickStart-Linux/run-server.png)
 
 * --prompt 스위치는 서버를 REPL 모드로 실행함을 나타냅니다.
 * -- master 는 -- 뒤에 나열된 데이터 베이스의 목록을 확인하여 서버 실행후 활성화를 시키도록 합니다.
@@ -84,7 +84,7 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
     cd ~/Projects/Crema/build/cremaconsole
     mono ./cremaconsole.exe connect localhost -l admin:admin
 
-![run-client](./Images/QuickStartOnLinux/run-client.png)
+![run-client](./Images/QuickStart-Linux/run-client.png)
 
 프롬프트에 help 명령을 입력하여 가능한 명령어의 목록을 확인할 수 있습니다.
 
@@ -95,7 +95,7 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
     cd ~/Projects/Crema/build/cremadev
     mono ./cremadev.exe get localhost ~/Projects/codes --database master --lang cs
 
-![gen-code](./Images/QuickStartOnLinux/gen-code.png)
+![gen-code](./Images/QuickStart-Linux/gen-code.png)
 
 코드는 typescript와 c++ 로도 출력이 가능합니다. 
 
