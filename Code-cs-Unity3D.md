@@ -32,7 +32,7 @@
 ## Mac OS
 
     cd ~/Projects/Crema/build/cremadev
-    .\cremadev.exe get localhost ~/Projects/New\ Unity\ Project/Assets/Codes --database master --lang cs
+    mono ./cremadev.exe get localhost ~/Projects/New\ Unity\ Project/Assets/Codes --database master --lang cs
 
 # 스크립트 설정
 
