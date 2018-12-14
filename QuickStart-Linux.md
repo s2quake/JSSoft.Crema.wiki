@@ -40,7 +40,7 @@ Clone 전에 예제를 보다 수월히 진행하기 위하여 기준이 되는 
 
 # 저장소 생성
 
-크레마 서버를 구동하기 위해서는 저장소가 필요합니다. 
+크레마 서버를 구동하기 위해서는 저장소가 필요합니다.
 
 저장소에 대한 자세한 내용은 [Repository](./Repository) 에서 확인이 가능합니다.
 
@@ -97,6 +97,6 @@ build 경로에서 아래의 명령을 실행하여 주어진 경로에 저장�
 
 ![gen-code](./Images/QuickStart-Linux/gen-code.png)
 
-코드는 typescript와 c++ 로도 출력이 가능합니다. 
+코드는 typescript와 c++ 로도 출력이 가능합니다.
 
 --lang cs 대신에 --lang ts 또는 --lang cpp 를 사용하여 해당 언어로 출력할 수 있습니다.
